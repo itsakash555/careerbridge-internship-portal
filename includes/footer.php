@@ -1,0 +1,1 @@
+</main><footer><div class="footer-inner"><strong>CareerBridge</strong><span>Connecting emerging talent with meaningful opportunities.</span><small>© <?=date('Y')?> CareerBridge</small></div></footer><script src="/a/assets/js/app.js"></script></body></html>
