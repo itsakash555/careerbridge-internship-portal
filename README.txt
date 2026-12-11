@@ -4,7 +4,7 @@ CAREERBRIDGE PHP INTERNSHIP PORTAL — INFINITYFREE
 2. Open phpMyAdmin and import database.sql.
 3. Edit config.php with your database host, name, username and password.
 4. Upload all project files into htdocs (or your domain's document root).
-5. Register a user account. In phpMyAdmin run:
+5. Register a user  account. In phpMyAdmin run:
    UPDATE users SET role='admin' WHERE email='your-email@example.com';
 6. Log in and use the admin dashboard.
        
