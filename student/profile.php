@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__.'/../includes/functions.php';require_role('student');
+$s=db()->prepare('SELECT * FROM users WHERE id=?');$s->execute([user()['id']]);$u=$s->fetch();
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();try{$cv=upload_cv($_FILES['cv']??null,$u['cv_file']??null);db()->prepare('UPDATE users SET name=?,phone=?,bio=?,cv_file=? WHERE id=?')->execute([trim($_POST['name']),trim($_POST['phone']),trim($_POST['bio']),$cv,user()['id']]);$_SESSION['user']['name']=trim($_POST['name']);flash('Profile updated successfully.');go('/a/student/profile.php');}catch(Throwable $e){$error=$e->getMessage();}}
+include __DIR__.'/../includes/header.php';?>
+<div class="page-heading"><div><span class="eyebrow">STUDENT ACCOUNT</span><h1>My profile</h1><p>Keep your details and CV up to date for recruiters.</p></div><a class="button button-light" href="/a/student/index.php">Back to dashboard</a></div>
+<?php if(!empty($error)):?><div class="notice notice-error"><?=e($error)?></div><?php endif;?>
+<form class="formbox" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=csrf()?>"><div class="section-title"><h2>Personal information</h2><p>Your profile details are shared with recruiters when you apply.</p></div>
+<label>Full name</label><input name="name" value="<?=e($u['name'])?>" required><label>Email address</label><input value="<?=e($u['email'])?>" disabled><label>Phone number</label><input name="phone" value="<?=e($u['phone'])?>" placeholder="+880..."><label>About me</label><textarea name="bio" placeholder="Briefly introduce yourself..."><?=e($u['bio'])?></textarea>
+<div class="section-title cv-section"><h2>Resume / CV</h2><p>PDF, DOC or DOCX · Maximum 5 MB</p></div><div class="upload-panel"><div class="upload-icon">↑</div><div><strong><?=!empty($u['cv_file'])?'CV uploaded':'Upload your CV'?></strong><p><?=!empty($u['cv_file'])?'You can replace your current CV.':'Recruiters can view your CV when you apply.'?></p><?php if(!empty($u['cv_file'])):?><a href="/a/cv.php?student=<?=(int)$u['id']?>" target="_blank">View current CV</a><?php endif;?></div><input type="file" name="cv" accept=".pdf,.doc,.docx"></div><button class="button">Save profile</button></form>
+<?php include __DIR__.'/../includes/footer.php';?>
