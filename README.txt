@@ -9,4 +9,4 @@ CAREERBRIDGE PHP INTERNSHIP PORTAL — INFINITYFREE
 6. Log in and use the admin dashboard.
        
 Requirements: PHP 8+, PDO MySQL, MySQL/MariaDB.
-Security: change credentials; use HTTPS; do not expose config.php. This is a reconstructed PHP starter based on the partial TSX archive, not a byte-for-byte conversion of missing original code.
+Security: change credentials; use HTTPS; do not expose config.php. This is a reconstructed PHP starter based on the partial TSX archive, not a byte-for-byte conversion of missing original code. 
